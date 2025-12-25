@@ -41,6 +41,15 @@ const io = new Server(httpServer, {
   }
 })
 
+// Health check endpoint
+app.get('/', (req, res) => {
+  res.json({ 
+    status: 'Server is running!',
+    message: 'Kids Math Game Server',
+    timestamp: new Date().toISOString()
+  })
+})
+
 const rooms = new Map()
 const waitingPlayers = {
   cooperative: [],
