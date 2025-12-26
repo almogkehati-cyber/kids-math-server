@@ -85,21 +85,20 @@ io.on('connection', (socket) => {
     const room = rooms.get(roomCode)
     
     if (!room) {
-      const newRoomCode = generateRoomCode()
-      rooms.set(newRoomCode, {
-        players: [{ id: socket.id, name: playerName }],
-        full: false,
-        mode: mode || 'normal'
-      })
-      socket.join(newRoomCode)
-      socket.emit('roomCreated', newRoomCode)
-      console.log(`חדר נוצר: ${newRoomCode} על ידי ${playerName} (מצב: ${mode})`)
+      socket.emit('error', 'החדר לא נמצא. בדוק את הקוד ונסה שוב.')
       return
     }
     
     if (room.full) {
       socket.emit('error', 'החדר מלא')
       return
+    }
+    
+    // Check if mode matches
+    if (room.mode !== mode && mode !== 'normal') {
+       // Optional: Warn about mode mismatch or just allow it
+       // For now we'll allow it but log it
+       console.log(`Warning: Mode mismatch. Room: ${room.mode}, Joiner: ${mode}`)
     }
     
     room.players.push({ id: socket.id, name: playerName })
